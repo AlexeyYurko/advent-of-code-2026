@@ -4,16 +4,17 @@ import (
 	"fmt"
 
 	"github.com/AlexeyYurko/advent-of-code-2026/internal/solutions/day01"
+	"github.com/AlexeyYurko/advent-of-code-2026/internal/solutions/day02"
 )
 
 type Result struct {
-	Part1 interface{}
-	Part2 interface{}
+	Part1 any
+	Part2 any
 }
 
 type Solver interface {
-	Part1() (interface{}, error)
-	Part2() (interface{}, error)
+	Part1() (any, error)
+	Part2() (any, error)
 }
 
 func Run(day int) (*Result, error) {
@@ -42,6 +43,8 @@ func getSolver(day int) (Solver, error) {
 	switch day {
 	case 1:
 		return day01.New(), nil
+	case 2:
+		return day02.New(), nil
 	default:
 		return nil, fmt.Errorf("invalid day: %d", day)
 	}
